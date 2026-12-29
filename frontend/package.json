@@ -5,30 +5,30 @@
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   },
-  "browserslist": "> 1%",
+  "browserslist": "last 2 Chrome versions, last 2 Firefox versions, last 2 Safari versions, last 2 Edge versions",
   "scripts": {
     "start": "ng serve",
     "build": "ng build"
   },
   "dependencies": {
-    "@angular/common": "22.0.0",
-    "@angular/compiler": "22.0.0",
-    "@angular/core": "22.0.0",
-    "@angular/platform-browser": "22.0.0",
-    "@angular/platform-server": "22.0.0",
-    "@angular/router": "22.0.0",
-    "@angular/ssr": "22.0.0",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/platform-server": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@angular/ssr": "22.3.2",
     "rxjs": "7.8.2",
     "tslib": "2.8.1",
     "zone.js": "0.16.0"
   },
   "devDependencies": {
-    "@angular/build": "22.0.0",
-    "@angular/cli": "22.0.0",
-    "@angular/compiler-cli": "22.0.0",
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
     "@tailwindcss/postcss": "4.1.17",
     "daisyui": "5.5.14",
     "tailwindcss": "4.1.17",
-    "typescript": "6.0.0"
+    "typescript": "6.0.3"
   }
 }

@@ -32,7 +32,7 @@ dfx start --background
 dfx deploy
 ```
 
-`dfx deploy` muestra la URL local del canister `frontend`. Hay que volver a ejecutar `npm run build` antes de desplegar cambios del frontend. El build genera HTML estático para las rutas públicas enumeradas en `frontend/routes.txt`; no se despliega ni ejecuta un servidor Node.js en el canister.
+`dfx deploy` muestra la URL local del canister `frontend`. Hay que volver a ejecutar `npm run build` antes de desplegar cambios del frontend. El build genera HTML estático para las rutas públicas marcadas como `RenderMode.Prerender` en `frontend/src/app/app.routes.server.ts`; no se despliega ni ejecuta un servidor Node.js en el canister.
 
 Las rutas públicas con IDs dinámicos y el sitemap requerirán generación a partir del catálogo cuando exista contenido y esté definida la integración con `music`. Las rutas de artista y administración son solo estructura: todavía no incluyen guards ni autorización. No deben considerarse protegidas hasta implementar controles de acceso tanto en Angular como en los canisters.
 

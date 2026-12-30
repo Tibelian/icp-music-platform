@@ -85,6 +85,37 @@ describe('Listener application shell', () => {
       .toBe(true);
   });
 
+  it('keeps the skip link and main landmark keyboard reachable', async () => {
+    const { fixture } = await createShell();
+    const skipLink = fixture.nativeElement.querySelector(
+      'a[href="#main-content"]',
+    ) as HTMLAnchorElement;
+    const main = fixture.nativeElement.querySelector('main#main-content') as HTMLElement;
+
+    skipLink.focus();
+
+    expect(document.activeElement).toBe(skipLink);
+    expect(main.tabIndex).toBe(-1);
+    expect(fixture.nativeElement.querySelectorAll('header')).toHaveLength(1);
+    expect(fixture.nativeElement.querySelectorAll('nav')).toHaveLength(1);
+    expect(fixture.nativeElement.querySelectorAll('main')).toHaveLength(1);
+  });
+
+  it('moves focus to the new page heading and announces its label after navigation', async () => {
+    const { fixture, router } = await createShell();
+
+    await router.navigateByUrl('/explore');
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    fixture.detectChanges();
+
+    expect(document.activeElement?.tagName).toBe('H1');
+    expect(document.activeElement?.textContent).toContain('Explorar música');
+    expect(
+      fixture.nativeElement.querySelector('music-live-announcement [role="status"]')?.textContent,
+    ).toContain('Explorar música');
+  });
+
   it.each([
     ['/artist/upload', 'de artista', 'Área de artista — ICP Music Platform'],
     ['/admin/users', 'de administración', 'Área de administración — ICP Music Platform'],
@@ -110,6 +141,7 @@ describe('Listener application shell', () => {
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain(
       'Página no encontrada',
     );
+    expect(fixture.nativeElement.querySelector('.badge')?.textContent).toContain('404');
     expect(fixture.nativeElement.querySelector('a[href="/explore"]')).not.toBeNull();
     expect(document.title).toBe('Página no encontrada — ICP Music Platform');
   });

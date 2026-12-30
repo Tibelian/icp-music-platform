@@ -1,11 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { LiveAnnouncementComponent } from './shared/live-announcement.component';
+import { RouteAccessibilityService } from './shared/route-accessibility.service';
 
 @Component({
   selector: 'music-root',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [LiveAnnouncementComponent, RouterLink, RouterLinkActive, RouterOutlet],
   template: `
+    <music-live-announcement [message]="routeAccessibility.announcement()" />
     <a
       class="link link-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-box focus:bg-base-100 focus:p-3"
       href="#main-content"
@@ -87,6 +90,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   `,
 })
 export class AppComponent {
+  protected readonly routeAccessibility = inject(RouteAccessibilityService);
   protected readonly navigationItems = [
     { label: 'Inicio', path: '/', exact: true },
     { label: 'Explorar', path: '/explore', exact: false },

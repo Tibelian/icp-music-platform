@@ -1,6 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DemoDataBannerComponent } from '../../shared/demo-data-banner.component';
+import { UiStateComponent } from '../../shared/ui-state.component';
 import {
   CatalogEntityType,
   DemoAlbum,
@@ -20,7 +21,7 @@ type CatalogDetail =
 @Component({
   selector: 'music-catalog-detail',
   standalone: true,
-  imports: [DemoDataBannerComponent, RouterLink],
+  imports: [DemoDataBannerComponent, RouterLink, UiStateComponent],
   template: `
     <section class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <music-demo-data-banner />
@@ -28,29 +29,28 @@ type CatalogDetail =
       @if (detail(); as page) {
         @switch (page.status) {
           @case ('loading') {
-            <p class="py-12 text-center text-base-content/70" role="status">
-              Cargando detalle DEMO…
-            </p>
+            <music-ui-state [state]="{ kind: 'loading', message: 'Cargando detalle DEMO…' }" />
           }
           @case ('error') {
-            <div class="alert alert-error" role="alert">
-              <div>
-                <h1 class="font-bold">No se pudo cargar el catálogo</h1>
-                <p>{{ page.message }}</p>
-                <button class="btn btn-sm mt-3" type="button" (click)="reload()">
-                  Reintentar
-                </button>
-              </div>
-            </div>
+            <music-ui-state
+              [state]="{
+                kind: 'error',
+                title: 'No se pudo cargar el catálogo',
+                message: page.message,
+                actions: [{ kind: 'retry', label: 'Reintentar' }],
+              }"
+              (retry)="reload()"
+            />
           }
           @case ('not-found') {
-            <section class="rounded-box bg-base-200 p-6" aria-labelledby="catalog-not-found">
-              <h1 id="catalog-not-found" class="text-3xl font-bold">Contenido DEMO no encontrado</h1>
-              <p class="mt-3 text-base-content/70">
-                No encontramos {{ entityLabel(page.entityType) }} en el catálogo local.
-              </p>
-              <a class="btn btn-primary mt-6" routerLink="/explore">Volver a explorar</a>
-            </section>
+            <music-ui-state
+              [state]="{
+                kind: 'not-found',
+                title: 'Contenido DEMO no encontrado',
+                message: 'No encontramos ' + entityLabel(page.entityType) + ' en el catálogo local.',
+                actions: [{ kind: 'link', label: 'Volver a explorar', route: '/explore' }],
+              }"
+            />
           }
           @case ('artist') {
             <article>
@@ -68,7 +68,13 @@ type CatalogDetail =
               <section class="mt-10" aria-labelledby="artist-albums">
                 <h2 id="artist-albums" class="mb-4 text-2xl font-semibold">Álbumes</h2>
                 @if (page.albums.length === 0) {
-                  <p class="text-base-content/70" role="status">Este artista no tiene álbumes DEMO.</p>
+                  <music-ui-state
+                    [state]="{
+                      kind: 'empty',
+                      title: 'Sin álbumes DEMO',
+                      message: 'Este artista no tiene álbumes DEMO.',
+                    }"
+                  />
                 } @else {
                   <ul class="space-y-3">
                     @for (album of page.albums; track album.id) {
@@ -86,7 +92,13 @@ type CatalogDetail =
               <section class="mt-10" aria-labelledby="artist-songs">
                 <h2 id="artist-songs" class="mb-4 text-2xl font-semibold">Canciones</h2>
                 @if (page.songs.length === 0) {
-                  <p class="text-base-content/70" role="status">Este artista no tiene canciones DEMO.</p>
+                  <music-ui-state
+                    [state]="{
+                      kind: 'empty',
+                      title: 'Sin canciones DEMO',
+                      message: 'Este artista no tiene canciones DEMO.',
+                    }"
+                  />
                 } @else {
                   <ul class="space-y-3">
                     @for (song of page.songs; track song.id) {
@@ -116,7 +128,13 @@ type CatalogDetail =
               <section class="mt-10" aria-labelledby="album-songs">
                 <h2 id="album-songs" class="mb-4 text-2xl font-semibold">Canciones</h2>
                 @if (page.songs.length === 0) {
-                  <p class="text-base-content/70" role="status">Este álbum no tiene canciones DEMO.</p>
+                  <music-ui-state
+                    [state]="{
+                      kind: 'empty',
+                      title: 'Sin canciones DEMO',
+                      message: 'Este álbum no tiene canciones DEMO.',
+                    }"
+                  />
                 } @else {
                   <ol class="list-inside list-decimal space-y-3">
                     @for (song of page.songs; track song.id) {

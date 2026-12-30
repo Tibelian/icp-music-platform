@@ -1,13 +1,14 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DemoDataBannerComponent } from '../../shared/demo-data-banner.component';
-import { CatalogService } from './catalog.service';
+import { UiStateComponent } from '../../shared/ui-state.component';
 import { PlayerService } from '../player/player.service';
+import { CatalogService } from './catalog.service';
 
 @Component({
   selector: 'music-explore',
   standalone: true,
-  imports: [DemoDataBannerComponent, RouterLink],
+  imports: [DemoDataBannerComponent, RouterLink, UiStateComponent],
   template: `
     <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <music-demo-data-banner />
@@ -22,25 +23,29 @@ import { PlayerService } from '../player/player.service';
 
       @if (catalogState(); as state) {
         @if (state.status === 'loading') {
-          <p class="py-12 text-center text-base-content/70" role="status">
-            Cargando catálogo DEMO…
-          </p>
+          <music-ui-state [state]="{ kind: 'loading', message: 'Cargando catálogo DEMO…' }" />
         } @else if (state.status === 'error') {
-          <div class="alert alert-error" role="alert">
-            <div>
-              <h2 class="font-bold">No se pudo cargar el catálogo</h2>
-              <p>{{ state.message }}</p>
-              <button class="btn btn-sm mt-3" type="button" (click)="reload()">Reintentar</button>
-            </div>
-          </div>
+          <music-ui-state
+            [state]="{
+              kind: 'error',
+              title: 'No se pudo cargar el catálogo',
+              message: state.message,
+              actions: [{ kind: 'retry', label: 'Reintentar' }],
+            }"
+            (retry)="reload()"
+          />
         } @else if (
           state.catalog.artists.length === 0 &&
           state.catalog.albums.length === 0 &&
           state.catalog.songs.length === 0
         ) {
-          <p class="rounded-box bg-base-200 p-6" role="status">
-            El catálogo DEMO está vacío por el momento.
-          </p>
+          <music-ui-state
+            [state]="{
+              kind: 'empty',
+              title: 'Catálogo DEMO vacío',
+              message: 'El catálogo DEMO está vacío por el momento.',
+            }"
+          />
         } @else {
           <section class="mb-12" aria-labelledby="songs-heading">
             <div class="mb-5 flex items-end justify-between gap-4">
@@ -50,36 +55,46 @@ import { PlayerService } from '../player/player.service';
               </div>
             </div>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              @for (song of state.catalog.songs; track song.id) {
-                <article class="card border border-base-300 bg-base-200 shadow-sm">
-                  <img
-                    class="mx-4 mt-4 aspect-[2/1] rounded-box object-cover"
-                    [src]="'/covers/' + song.albumId + '.svg'"
-                    [alt]="'Portada de ' + song.title"
-                  />
-                  <div class="card-body gap-2">
-                    <h3 class="card-title text-lg">
-                      <a class="link-hover" [routerLink]="['/songs', song.id]">{{ song.title }}</a>
-                    </h3>
-                    <p class="text-sm text-base-content/70">
-                      <a class="link link-hover" [routerLink]="['/artists', song.artistId]">
-                        {{ artistName(state.catalog, song.artistId) }}
-                      </a>
-                      <span aria-hidden="true"> · </span>{{ song.genre }}
-                    </p>
-                    <div class="card-actions justify-end">
-                      <button class="btn btn-primary btn-sm" type="button" (click)="play(song.id)">
-                        Reproducir
-                      </button>
-                      <button class="btn btn-ghost btn-sm" type="button" (click)="addToQueue(song.id)">
-                        Añadir a cola
-                      </button>
-                      <a class="btn btn-ghost btn-sm" [routerLink]="['/albums', song.albumId]">
-                        Ver álbum
-                      </a>
+              @if (state.catalog.songs.length === 0) {
+                <music-ui-state
+                  [state]="{
+                    kind: 'empty',
+                    title: 'Aún no hay canciones DEMO',
+                    message: 'Vuelve más tarde para explorar canciones de muestra.',
+                  }"
+                />
+              } @else {
+                @for (song of state.catalog.songs; track song.id) {
+                  <article class="card border border-base-300 bg-base-200 shadow-sm">
+                    <img
+                      class="mx-4 mt-4 aspect-[2/1] rounded-box object-cover"
+                      [src]="'/covers/' + song.albumId + '.svg'"
+                      [alt]="'Portada de ' + song.title"
+                    />
+                    <div class="card-body gap-2">
+                      <h3 class="card-title text-lg">
+                        <a class="link-hover" [routerLink]="['/songs', song.id]">{{ song.title }}</a>
+                      </h3>
+                      <p class="text-sm text-base-content/70">
+                        <a class="link link-hover" [routerLink]="['/artists', song.artistId]">
+                          {{ artistName(state.catalog, song.artistId) }}
+                        </a>
+                        <span aria-hidden="true"> · </span>{{ song.genre }}
+                      </p>
+                      <div class="card-actions justify-end">
+                        <button class="btn btn-primary btn-sm" type="button" (click)="play(song.id)">
+                          Reproducir
+                        </button>
+                        <button class="btn btn-ghost btn-sm" type="button" (click)="addToQueue(song.id)">
+                          Añadir a cola
+                        </button>
+                        <a class="btn btn-ghost btn-sm" [routerLink]="['/albums', song.albumId]">
+                          Ver álbum
+                        </a>
+                      </div>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                }
               }
             </div>
           </section>
@@ -87,7 +102,13 @@ import { PlayerService } from '../player/player.service';
           <section class="mb-12" aria-labelledby="artists-heading">
             <h2 id="artists-heading" class="mb-5 text-2xl font-semibold">Artistas</h2>
             @if (state.catalog.artists.length === 0) {
-              <p class="text-base-content/70" role="status">Aún no hay artistas DEMO.</p>
+              <music-ui-state
+                [state]="{
+                  kind: 'empty',
+                  title: 'Aún no hay artistas DEMO',
+                  message: 'Vuelve más tarde para explorar artistas.',
+                }"
+              />
             } @else {
               <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @for (artist of state.catalog.artists; track artist.id) {
@@ -113,7 +134,13 @@ import { PlayerService } from '../player/player.service';
           <section aria-labelledby="albums-heading">
             <h2 id="albums-heading" class="mb-5 text-2xl font-semibold">Álbumes</h2>
             @if (state.catalog.albums.length === 0) {
-              <p class="text-base-content/70" role="status">Aún no hay álbumes DEMO.</p>
+              <music-ui-state
+                [state]="{
+                  kind: 'empty',
+                  title: 'Aún no hay álbumes DEMO',
+                  message: 'Vuelve más tarde para explorar álbumes.',
+                }"
+              />
             } @else {
               <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @for (album of state.catalog.albums; track album.id) {

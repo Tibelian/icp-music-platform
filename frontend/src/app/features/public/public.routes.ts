@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 import { PageComponent } from '../../shared/page.component';
+import { CatalogDetailComponent } from './catalog-detail.component';
+import { ExploreComponent } from './explore.component';
 
 export const PUBLIC_ROUTES: Routes = [
   {
@@ -31,10 +33,10 @@ export const PUBLIC_ROUTES: Routes = [
   },
   {
     path: 'explore',
-    component: PageComponent,
+    component: ExploreComponent,
     data: {
       title: 'Explorar música',
-      description: 'El catálogo y la búsqueda se conectarán al music canister.',
+      description: 'Explora artistas, álbumes y canciones de metadatos DEMO locales.',
     },
     title: 'Explorar — ICP Music Platform',
   },
@@ -49,28 +51,31 @@ export const PUBLIC_ROUTES: Routes = [
   },
   {
     path: 'artists/:id',
-    component: PageComponent,
+    component: CatalogDetailComponent,
     data: {
       title: 'Artista',
       description: 'Perfil público de artista.',
+      kind: 'artist',
     },
     title: 'Artista — ICP Music Platform',
   },
   {
     path: 'albums/:id',
-    component: PageComponent,
+    component: CatalogDetailComponent,
     data: {
       title: 'Álbum',
       description: 'Contenido público del álbum.',
+      kind: 'album',
     },
     title: 'Álbum — ICP Music Platform',
   },
   {
     path: 'songs/:id',
-    component: PageComponent,
+    component: CatalogDetailComponent,
     data: {
       title: 'Canción',
       description: 'Contenido público de la canción.',
+      kind: 'song',
     },
     title: 'Canción — ICP Music Platform',
   },

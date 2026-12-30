@@ -8,7 +8,8 @@
   "browserslist": "last 2 Chrome versions, last 2 Firefox versions, last 2 Safari versions, last 2 Edge versions",
   "scripts": {
     "start": "ng serve",
-    "build": "ng build"
+    "build": "ng build",
+    "test": "ng test"
   },
   "dependencies": {
     "@angular/common": "22.3.4",
@@ -28,7 +29,9 @@
     "@angular/compiler-cli": "22.3.4",
     "@tailwindcss/postcss": "4.1.17",
     "daisyui": "5.5.14",
+    "happy-dom": "^21.0.4",
     "tailwindcss": "4.1.17",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vitest": "^4.1.12"
   }
 }

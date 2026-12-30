@@ -2,9 +2,9 @@
 
 ## Propósito y alcance
 
-Este documento desglosa el diseño y la implementación de la experiencia del rol `Listener` en la aplicación Angular única del MVP. Cubre páginas públicas que funcionan sin sesión y páginas personales que requieren autenticación con Internet Identity. Sirve como guía de trabajo por entregas verticales; no describe funcionalidades ya implementadas.
+Este documento desglosa el diseño y la implementación de la experiencia del rol `Listener` en la aplicación Angular única del MVP. Cubre páginas públicas que funcionan sin sesión y páginas personales que requieren autenticación con Internet Identity. Sirve como guía de trabajo por entregas verticales e identifica qué partes ya están ejecutadas frente a las que continúan pendientes.
 
-El scaffold actual solo conecta rutas de ejemplo a `PageComponent`. No implementa autenticación, catálogo, búsqueda, favoritos, playlists, reproducción, guards, estados de error funcionales ni servicios que llamen a canisters. Los canisters Motoko están vacíos y todavía no hay contratos Candid generados. Cada fase de implementación debe respetar esa frontera y definir los contratos antes de integrar actores.
+El scaffold inicial conectaba rutas de ejemplo a `PageComponent`. El estado actual ya incluye el shell Listener y un primer catálogo local DEMO descrito abajo, pero aún no implementa autenticación, búsqueda, favoritos, playlists, reproducción, guards ni servicios que llamen a canisters. Los canisters Motoko están vacíos y todavía no hay contratos Candid generados. Cada fase de implementación debe respetar esa frontera y definir los contratos antes de integrar actores.
 
 ## Principios que se mantienen
 
@@ -16,6 +16,14 @@ El scaffold actual solo conecta rutas de ejemplo a `PageComponent`. No implement
 - El frontend se despliega como assets estáticos en el `frontend-canister`. El prerender es de build estático; no se ejecuta un servidor Node.js en el canister.
 - Las restricciones de audio siguen abiertas: se desea playback persistente y se han considerado recuperación de chunks y una posible entrega HTTP por rango para `HTMLAudio`, pero no se fija aquí un protocolo Candid, URL de streaming ni estrategia de buffering.
 - Conservar el tema central `music-dark` y personalizable en `frontend/src/styles.css`, basado en Tailwind CSS y DaisyUI.
+
+## Estado actual: shell y catálogo provisional
+
+- **Slice 1 (shell y navegación): completado.** Existe un shell público Listener, navegación adaptativa, títulos por ruta, pantalla wildcard de no encontrado y placeholders reservados para Artist/Admin. La navegación Listener no incorpora enlaces globales a esas áreas; este trabajo no añade autenticación ni autorización real.
+- **Catálogo público: parcialmente implementado como DEMO local.** `/explore` y los detalles `/artists/:id`, `/albums/:id` y `/songs/:id` leen `frontend/public/data/catalog.demo.json` a través de `CatalogService`. Los datos son ficticios, contienen solo metadatos y enlazan canciones, álbumes y artistas; no son un catálogo de producción ni una integración con `music`/`audio` canister o Candid.
+- La carga comienza automáticamente en el navegador sin bloquear el arranque de la aplicación; el prerender no solicita la ruta relativa del JSON. La interfaz distingue carga, error de petición/formato/relaciones, catálogo vacío y entidad desconocida, y permite reintentar el fallo. El banner DEMO aclara que no hay reproducción ni integración backend.
+- El parser valida estructura, campos requeridos, IDs únicos y coherencia de las relaciones antes de exponer el catálogo. Hay pruebas Vitest para carga, relaciones inválidas, JSON inválido, error de red, navegación directa a detalles y entidad no encontrada.
+- **Pendiente:** acordar contratos de lectura pública de `music`, estado de publicación, paginación y errores; después sustituir la fuente local mediante un adaptador tipado. No considerar el catálogo provisional como cierre del Slice 0 o Slice 3.
 
 ## Inventario de rutas y páginas
 
@@ -254,9 +262,9 @@ El orden prioriza una ruta pública funcional y mantiene contratos backend como 
 | Slice | Trabajo y entregable | Depende de | Pruebas/gate de salida |
 |---|---|---|---|
 | 0. Confirmar decisiones y contratos | Resolver definición de Listener, contenido de `/library`, solicitud de artista, política Analytics/privacidad, formatos de audio, paginación y URLs. Definir interfaces Candid tipadas para lecturas públicas y acciones de users antes de crear actores Angular. | Ninguna | Revisión de contratos y decisiones abiertas registradas; sin mocks que finjan capacidades backend. |
-| 1. Shell y navegación de rutas | Shell pública, layouts, nav adaptativa, títulos de página, wildcard 404 real en UI y secciones lazy por feature donde proceda. Eliminar enlaces globales de artista/admin y especificar comportamiento reservado. | 0; puede comenzar con rutas actuales y datos estáticos | Tests de rutas directas, navegación/redirect y not-found; smoke test teclado y viewport móvil. |
+| 1. Shell y navegación de rutas | **Completado:** shell pública, layouts, nav adaptativa, títulos, wildcard 404 en UI y secciones reservadas Artist/Admin sin enlaces globales en el shell Listener. La autenticación/guards reales siguen pendientes. | 0; puede comenzar con rutas actuales y datos estáticos | Tests de rutas directas y not-found pasan; smoke test manual completo de teclado/viewport sigue siendo una tarea de validación. |
 | 2. Estados compartidos y accesibilidad | Tipos/view-models de carga, vacío, error, `NotFound`, denegado; page heading/foco al navegar; mensajes inline/live regions. Tema DaisyUI consistente. | 1 | Tests de estado por componente compartido; auditoría de landmarks, contraste y recorrido teclado. |
-| 3. Catálogo público | Adaptador `MusicService`; página `/explore` paginada; vistas de canción/artista/álbum y relación entre ellas; manejo de contenido retirado. Empezar con fixtures tipados mientras contrato se integra. | 0, 1, 2; contrato `music` acordado | Tests de servicio con respuestas/error, paginación, carga directa de detalle y no disponibilidad; build. |
+| 3. Catálogo público | **Parcial:** `/explore` y detalles de artista/álbum/canción navegan sobre JSON DEMO local validado; no hay `MusicService`, paginación, publicación ni contenido retirado. Tras acordar el contrato `music`, reemplazar la fuente con un adaptador tipado y conservar estados/relaciones. | 0, 1, 2; contrato `music` acordado para completar integración | Tests actuales cubren fuente local, forma/relaciones inválidas, fallo de petición, carga directa y no encontrado; siguen pendientes paginación, respuesta/error real del canister y build del adaptador. |
 | 4. Búsqueda | Barra accesible, URL `/search?q=...`, submit/debounce según decisión, filtro por título/artista/género, vacíos, error y paginación. | 3; operación `search` de Music | Tests query encode/decode, cambio de URL, consulta vacía, límites y fallo. |
 | 5. Internet Identity y ciclo de perfil | `AuthService`; estado inicial, conectar/cancelar/fallo/logout, `/login`, `/profile`, onboarding de perfil si se decide, y `returnUrl` seguro. | 0, 1, 2; contrato Auth/Users; no necesita catálogo para integrar login | Tests con AuthClient mock/fakes y guards; visitante anónimo, sesión restaurada y logout sin filtración privada. |
 | 6. Guardas y contexto personal | Clasificar las cinco rutas privadas; guard de sesión, loading de auth, redirects y navegación de acceso denegado por rol reservado. Aplicar `noindex`. | 5; shell del slice 1 | Tests anónimo/authenticated/denegado, rutas directas, `returnUrl` abierto rechazado y fallo `Unauthorized` de backend. |

@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "artists": [
+    {
+      "id": "nacar-de-niebla",
+      "name": "Nácar de Niebla",
+      "biography": "Proyecto ficticio de piezas acústicas y electrónicas inspiradas en paisajes imaginarios.",
+      "genres": ["ambiental", "electrónica acústica"]
+    },
+    {
+      "id": "circuito-de-junco",
+      "name": "Circuito de Junco",
+      "biography": "Artista ficticio que combina texturas orgánicas con ritmos electrónicos pausados.",
+      "genres": ["downtempo", "experimental"]
+    },
+    {
+      "id": "marea-geometrica",
+      "name": "Marea Geométrica",
+      "biography": "Proyecto ficticio de composiciones instrumentales sobre formas y mareas inventadas.",
+      "genres": ["instrumental", "ambiental"]
+    }
+  ],
+  "albums": [
+    {
+      "id": "cuaderno-del-hielo-dulce",
+      "title": "Cuaderno del Hielo Dulce",
+      "artistId": "nacar-de-niebla",
+      "releaseYear": 2024,
+      "description": "Un álbum DEMO sobre estaciones que solo existen en mapas dibujados."
+    },
+    {
+      "id": "invernadero-de-cobre",
+      "title": "Invernadero de Cobre",
+      "artistId": "circuito-de-junco",
+      "releaseYear": 2025,
+      "description": "Un álbum DEMO de ritmos suaves y jardines imaginarios."
+    },
+    {
+      "id": "bocetos-para-una-nube",
+      "title": "Bocetos para una Nube",
+      "artistId": "marea-geometrica",
+      "releaseYear": 2023,
+      "description": "Un álbum DEMO instrumental de pequeñas escenas ficticias."
+    }
+  ],
+  "songs": [
+    {
+      "id": "pequena-brujula-de-papel",
+      "title": "Pequeña brújula de papel",
+      "artistId": "nacar-de-niebla",
+      "albumId": "cuaderno-del-hielo-dulce",
+      "genre": "ambiental",
+      "durationSeconds": 218
+    },
+    {
+      "id": "lluvia-dentro-del-vidrio",
+      "title": "Lluvia dentro del vidrio",
+      "artistId": "nacar-de-niebla",
+      "albumId": "cuaderno-del-hielo-dulce",
+      "genre": "electrónica acústica",
+      "durationSeconds": 247
+    },
+    {
+      "id": "mapa-de-los-musgos",
+      "title": "Mapa de los Musgos",
+      "artistId": "circuito-de-junco",
+      "albumId": "invernadero-de-cobre",
+      "genre": "downtempo",
+      "durationSeconds": 203
+    },
+    {
+      "id": "semilla-con-antenas",
+      "title": "Semilla con Antenas",
+      "artistId": "circuito-de-junco",
+      "albumId": "invernadero-de-cobre",
+      "genre": "experimental",
+      "durationSeconds": 231
+    },
+    {
+      "id": "costa-en-espiral",
+      "title": "Costa en Espiral",
+      "artistId": "marea-geometrica",
+      "albumId": "bocetos-para-una-nube",
+      "genre": "instrumental",
+      "durationSeconds": 195
+    },
+    {
+      "id": "dia-que-giro-arena",
+      "title": "El Día que Giró la Arena",
+      "artistId": "marea-geometrica",
+      "albumId": "bocetos-para-una-nube",
+      "genre": "ambiental",
+      "durationSeconds": 264
+    }
+  ]
+}

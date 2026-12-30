@@ -8,7 +8,8 @@
   "browserslist": "last 2 Chrome versions, last 2 Firefox versions, last 2 Safari versions, last 2 Edge versions",
   "scripts": {
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build music-platform",
+    "build:player-embed": "ng build icp-player-embed",
     "test": "ng test"
   },
   "dependencies": {

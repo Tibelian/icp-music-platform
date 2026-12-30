@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#184f59"/>
+      <stop offset="1" stop-color="#ce8658"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="320" fill="url(#glass)"/>
+  <path d="M320 278V99m0 91c-68-3-106-43-111-97 65-2 105 31 111 97Zm0 38c67-4 105-42 111-95-64-3-104 30-111 95Z" fill="none" stroke="#b8e0b4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="320" cy="76" r="24" fill="#f3c17d"/>
+  <path d="M75 278h490" stroke="#f1b987" stroke-width="4" opacity=".8"/>
+  <text x="34" y="48" fill="#fff" font-family="sans-serif" font-size="18" letter-spacing="4">ICP MUSIC · DEMO</text>
+</svg>

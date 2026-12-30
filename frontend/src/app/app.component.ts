@@ -1,10 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, inject, Injector } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { MiniPlayerComponent } from './features/player/mini-player.component';
+import { registerMusicPlayerElement } from './features/player/player-embed.element';
+import { PlayerService } from './features/player/player.service';
 
 @Component({
   selector: 'music-root',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, MiniPlayerComponent],
   template: `
     <a
       class="link link-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-box focus:bg-base-100 focus:p-3"
@@ -81,12 +84,20 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         </div>
       </div>
     </header>
-    <main id="main-content" class="min-h-[calc(100vh-4rem)] bg-base-100" tabindex="-1">
+    <main id="main-content" class="min-h-[calc(100vh-4rem)] bg-base-100 pb-28 sm:pb-24" tabindex="-1">
       <router-outlet />
     </main>
+    <music-mini-player />
   `,
 })
 export class AppComponent {
+  private readonly injector = inject(Injector);
+  private readonly player = inject(PlayerService);
+
+  constructor() {
+    registerMusicPlayerElement(this.player, this.injector);
+  }
+
   protected readonly navigationItems = [
     { label: 'Inicio', path: '/', exact: true },
     { label: 'Explorar', path: '/explore', exact: false },

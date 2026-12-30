@@ -8,6 +8,7 @@ import {
   DemoSong,
 } from './catalog.models';
 import { CatalogService } from './catalog.service';
+import { PlayerService } from '../player/player.service';
 
 type CatalogDetail =
   | { status: 'loading' }
@@ -141,6 +142,14 @@ type CatalogDetail =
                   {{ page.artist.name }}
                 </a>
               </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <button class="btn btn-primary" type="button" (click)="play(page.song.id)">
+                  Reproducir
+                </button>
+                <button class="btn btn-ghost" type="button" (click)="addToQueue(page.song.id)">
+                  Añadir a cola
+                </button>
+              </div>
               <dl class="mt-8 grid gap-4 sm:grid-cols-2">
                 <div class="rounded-box bg-base-200 p-4">
                   <dt class="text-sm text-base-content/60">Género</dt>
@@ -164,6 +173,7 @@ type CatalogDetail =
 })
 export class CatalogDetailComponent {
   private readonly catalog = inject(CatalogService);
+  private readonly player = inject(PlayerService);
   readonly id = input('');
   readonly kind = input<CatalogEntityType>('artist');
 
@@ -218,5 +228,13 @@ export class CatalogDetailComponent {
 
   protected reload(): void {
     void this.catalog.load();
+  }
+
+  protected play(songId: string): void {
+    this.player.playNow(songId);
+  }
+
+  protected addToQueue(songId: string): void {
+    this.player.addToQueue(songId);
   }
 }

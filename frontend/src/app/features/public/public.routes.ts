@@ -2,6 +2,9 @@ import { Routes } from '@angular/router';
 import { PageComponent } from '../../shared/page.component';
 import { CatalogDetailComponent } from './catalog-detail.component';
 import { ExploreComponent } from './explore.component';
+import { PlayerPageComponent } from '../player/player-page.component';
+import { QueuePageComponent } from '../player/queue-page.component';
+import { EmbedDemoComponent } from '../player/embed-demo.component';
 
 export const PUBLIC_ROUTES: Routes = [
   {
@@ -39,6 +42,21 @@ export const PUBLIC_ROUTES: Routes = [
       description: 'Explora artistas, álbumes y canciones de metadatos DEMO locales.',
     },
     title: 'Explorar — ICP Music Platform',
+  },
+  {
+    path: 'player',
+    component: PlayerPageComponent,
+    title: 'Reproductor — ICP Music Platform',
+  },
+  {
+    path: 'queue',
+    component: QueuePageComponent,
+    title: 'Cola de reproducción — ICP Music Platform',
+  },
+  {
+    path: 'embed-demo',
+    component: EmbedDemoComponent,
+    title: 'Demo embebible — ICP Music Platform',
   },
   {
     path: 'search',

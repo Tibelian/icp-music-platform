@@ -76,6 +76,8 @@ describe('Listener application shell', () => {
     expect(fixture.nativeElement.querySelector('a[href="/artist/dashboard"]')).toBeNull();
     expect(fixture.nativeElement.querySelector('a[href="/admin/dashboard"]')).toBeNull();
     expect(fixture.nativeElement.querySelector('a[href="#main-content"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('music-mini-player')).not.toBeNull();
+    expect(customElements.get('icp-music-player')).toBeDefined();
     expect(
       fixture.nativeElement
         .querySelector('nav[aria-label="Navegación principal"]')
@@ -122,6 +124,21 @@ describe('Listener application shell', () => {
 
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Explorar música');
     expect(document.title).toBe('Explorar — ICP Music Platform');
+  });
+
+  it.each([
+    ['/player', 'Ahora suena', 'Reproductor — ICP Music Platform'],
+    ['/queue', 'A continuación', 'Cola de reproducción — ICP Music Platform'],
+    ['/embed-demo', 'Demo de reproductor embebible', 'Demo embebible — ICP Music Platform'],
+  ])('opens the persistent player surface at %s', async (url, heading, title) => {
+    const { fixture, router } = await createShell();
+
+    await router.navigateByUrl(url);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain(heading);
+    expect(document.title).toBe(title);
+    expect(fixture.nativeElement.querySelector('music-mini-player')).not.toBeNull();
   });
 
   it.each([

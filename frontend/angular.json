@@ -75,6 +75,35 @@
           }
         }
       }
+    },
+    "icp-player-embed": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "icp",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/icp-player-embed",
+            "index": "src/player-embed.index.html",
+            "browser": "src/player-embed.ts",
+            "polyfills": ["zone.js"],
+            "tsConfig": "tsconfig.embed.json",
+            "assets": [],
+            "styles": []
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "extractLicenses": true,
+              "sourceMap": false,
+              "outputHashing": "none"
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
     }
   }
 }

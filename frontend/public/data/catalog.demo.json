@@ -50,7 +50,7 @@
       "artistId": "nacar-de-niebla",
       "albumId": "cuaderno-del-hielo-dulce",
       "genre": "ambiental",
-      "durationSeconds": 218
+      "durationSeconds": 12
     },
     {
       "id": "lluvia-dentro-del-vidrio",
@@ -58,7 +58,7 @@
       "artistId": "nacar-de-niebla",
       "albumId": "cuaderno-del-hielo-dulce",
       "genre": "electrónica acústica",
-      "durationSeconds": 247
+      "durationSeconds": 12
     },
     {
       "id": "mapa-de-los-musgos",
@@ -66,7 +66,7 @@
       "artistId": "circuito-de-junco",
       "albumId": "invernadero-de-cobre",
       "genre": "downtempo",
-      "durationSeconds": 203
+      "durationSeconds": 12
     },
     {
       "id": "semilla-con-antenas",
@@ -74,7 +74,7 @@
       "artistId": "circuito-de-junco",
       "albumId": "invernadero-de-cobre",
       "genre": "experimental",
-      "durationSeconds": 231
+      "durationSeconds": 12
     },
     {
       "id": "costa-en-espiral",
@@ -82,7 +82,7 @@
       "artistId": "marea-geometrica",
       "albumId": "bocetos-para-una-nube",
       "genre": "instrumental",
-      "durationSeconds": 195
+      "durationSeconds": 12
     },
     {
       "id": "dia-que-giro-arena",
@@ -90,7 +90,7 @@
       "artistId": "marea-geometrica",
       "albumId": "bocetos-para-una-nube",
       "genre": "ambiental",
-      "durationSeconds": 264
+      "durationSeconds": 12
     }
   ]
 }

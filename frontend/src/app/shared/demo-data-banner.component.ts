@@ -7,8 +7,8 @@ import { Component } from '@angular/core';
     <aside class="alert alert-info mb-8 items-start" aria-label="Datos de demostración">
       <span class="badge badge-warning">DEMO</span>
       <p>
-        Catálogo ficticio y provisional; no procede de artistas reales, no incluye audio y no está
-        conectado a canisters.
+        Catálogo y audio ficticios para pruebas; no procede de artistas reales ni está conectado a
+        canisters.
       </p>
     </aside>
   `,

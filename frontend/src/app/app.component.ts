@@ -1,12 +1,15 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Injector } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { MiniPlayerComponent } from './features/player/mini-player.component';
+import { registerMusicPlayerElement } from './features/player/player-embed.element';
+import { PlayerService } from './features/player/player.service';
 import { LiveAnnouncementComponent } from './shared/live-announcement.component';
 import { RouteAccessibilityService } from './shared/route-accessibility.service';
 
 @Component({
   selector: 'music-root',
   standalone: true,
-  imports: [LiveAnnouncementComponent, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [LiveAnnouncementComponent, MiniPlayerComponent, RouterLink, RouterLinkActive, RouterOutlet],
   template: `
     <music-live-announcement [message]="routeAccessibility.announcement()" />
     <a
@@ -84,13 +87,21 @@ import { RouteAccessibilityService } from './shared/route-accessibility.service'
         </div>
       </div>
     </header>
-    <main id="main-content" class="min-h-[calc(100vh-4rem)] bg-base-100" tabindex="-1">
+    <main id="main-content" class="min-h-[calc(100vh-4rem)] bg-base-100 pb-28 sm:pb-24" tabindex="-1">
       <router-outlet />
     </main>
+    <music-mini-player />
   `,
 })
 export class AppComponent {
+  private readonly injector = inject(Injector);
+  private readonly player = inject(PlayerService);
   protected readonly routeAccessibility = inject(RouteAccessibilityService);
+
+  constructor() {
+    registerMusicPlayerElement(this.player, this.injector);
+  }
+
   protected readonly navigationItems = [
     { label: 'Inicio', path: '/', exact: true },
     { label: 'Explorar', path: '/explore', exact: false },

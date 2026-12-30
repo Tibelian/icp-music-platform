@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
-import { PageComponent } from './shared/page.component';
+import { NotFoundComponent } from './shared/not-found.component';
+import { ReservedAreaComponent } from './shared/reserved-area.component';
 import { ARTIST_ROUTES } from './features/artist/artist.routes';
 import { ADMIN_ROUTES } from './features/admin/admin.routes';
 import { PUBLIC_ROUTES } from './features/public/public.routes';
@@ -8,19 +9,33 @@ export const APP_ROUTES: Routes = [
   ...PUBLIC_ROUTES,
   {
     path: 'artist',
-    children: ARTIST_ROUTES,
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        component: ReservedAreaComponent,
+        data: { area: 'de artista' },
+        title: 'Área de artista — ICP Music Platform',
+      },
+      ...ARTIST_ROUTES,
+    ],
   },
   {
     path: 'admin',
-    children: ADMIN_ROUTES,
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        component: ReservedAreaComponent,
+        data: { area: 'de administración' },
+        title: 'Área de administración — ICP Music Platform',
+      },
+      ...ADMIN_ROUTES,
+    ],
   },
   {
     path: '**',
-    component: PageComponent,
-    data: {
-      title: 'Página no encontrada',
-      description: 'La página solicitada no existe.',
-    },
-    title: 'Página no encontrada',
+    component: NotFoundComponent,
+    title: 'Página no encontrada — ICP Music Platform',
   },
 ];
